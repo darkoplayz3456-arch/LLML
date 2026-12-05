@@ -1,0 +1,10 @@
+# 01 — Hello, LLM Language!
+# The classic first program, LLML style.
+
+say "Hello from LLML, the LLM Language!"
+
+set who to "world"
+say "Hello, " plus who plus "!"
+
+# Numbers display nicely: whole numbers stay whole.
+say "2 plus 3 times 4 is " plus (2 plus 3 times 4)

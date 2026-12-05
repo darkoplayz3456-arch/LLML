@@ -1,0 +1,27 @@
+# 06 — Text processing with strings and tokens
+# LLML ships tokenizer primitives, the raw material of every LLM.
+
+set text to "LLML is a language for LLM development, built in Rust."
+
+set words to strings.words(text)
+say "word tokens: " plus words
+say "token count: " plus len(words)
+
+set chars to strings.characters(" tokenize me ")
+say "character tokens: " plus chars
+say "character count: " plus strings.length(text)
+
+# Train a tiny word vocabulary, the way a tokenizer learns from a corpus.
+set vocab to tokens.train_vocab(text, 14)
+say "vocabulary: " plus vocab
+
+# Encode text into token ids, and decode ids back into text.
+set ids to tokens.encode(text, vocab)
+say "token ids: " plus ids
+say "decoded: " plus tokens.decode(ids, vocab)
+
+# A tiny char-level pipeline.
+set name to "llml"
+say "reversed: " plus reverse(name)
+say "upper:    " plus upper(name)
+say "padded:   >" plus strings.pad_left(name, 8, ".") plus "<"

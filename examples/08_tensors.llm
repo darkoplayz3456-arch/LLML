@@ -1,0 +1,26 @@
+# 08 — Tensors: the language of deep learning
+# Every tensor is an N-D array of numbers with a shape.
+
+set a to tensor.from([[1, 2], [3, 4]])
+set b to tensor.from([[5, 6], [7, 8]])
+
+say "a = " plus tensor.tolist(a)
+say "a shape: " plus tensor.shape(a)
+say "a size:  " plus tensor.size(a)
+
+say "a + b = " plus tensor.tolist(tensor.add(a, b))
+say "a * b = " plus tensor.tolist(tensor.mul(a, b))   # element-wise
+say "a @ b = " plus tensor.tolist(tensor.matmul(a, b)) # matrix product
+say "a^T  = " plus tensor.tolist(tensor.transpose(a))
+
+# Activations, the non-linear glue of neural networks.
+say "relu([-2, -1, 0, 1, 2])  = " plus tensor.tolist(tensor.relu(tensor.from([-2, -1, 0, 1, 2])))
+say "sigmoid([0, 1, 2])       = " plus tensor.tolist(tensor.sigmoid(tensor.from([0, 1, 2])))
+
+# Softmax turns scores into probabilities (the last layer of a classifier).
+set logits to tensor.from([2.0, 1.0, 0.1])
+say "softmax = " plus math.softmax(logits)
+
+say "mean = " plus tensor.mean(a)
+say "argmax = " plus tensor.argmax(logits)
+say "norm = " plus tensor.norm(tensor.from([3, 4]))

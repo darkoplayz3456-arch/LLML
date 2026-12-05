@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+
+# Model checkpoints and scratch data produced by running examples
+*.json.tmp
+result.json
+wordy.json
+checkpoints/
+team.csv
+notes.txt
+
+# Editor noise
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Core dumps from crashed test runs
+/core
+/core.*

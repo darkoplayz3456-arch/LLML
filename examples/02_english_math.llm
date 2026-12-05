@@ -1,0 +1,24 @@
+# 02 — English-flavored operators and branching
+# LLML reads like sentences: "if x is greater than 5 then ...".
+
+set score to 87
+
+if score is greater than 90 then
+    say "grade: A"
+else if score is greater than 80 then
+    say "grade: B"
+else if score is greater than 70 then
+    say "grade: C"
+otherwise
+    say "grade: F — study more"
+end if
+
+# Comparisons can be written in words or symbols.
+say score is greater than 50          # true
+say score >= 50                       # also true
+say score is at least 87              # inclusive bound
+say score is not 100                  # inequality
+
+# Type checks are English too.
+say score is a number
+say "87" is a string

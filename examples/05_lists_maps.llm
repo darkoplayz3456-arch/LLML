@@ -1,0 +1,17 @@
+# 05 — Lists and maps (LLML's core data structures)
+
+set metrics to {"accuracy": 0.94, "loss": 0.12, "steps": 5000}
+
+say "keys:   " plus keys(metrics)
+say "values: " plus values(metrics)
+say "accuracy is " plus metrics.accuracy
+say "loss via index is " plus metrics["loss"]
+
+if has(metrics, "steps") then
+    say "training took " plus metrics.steps plus " steps"
+end if
+
+# Maps are mutable in place.
+set metrics.steps to 6000
+set metrics.params to 124000
+say metrics

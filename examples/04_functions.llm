@@ -1,0 +1,46 @@
+# 04 — Functions and recursion
+
+define greet with name and greeting:
+    give greeting plus ", " plus name plus "!"
+end function
+
+say greet("Ada", "Hello")
+say greet("Grace", "Welcome")
+
+# Recursion works exactly as you expect.
+define fact with n:
+    if n is at most 1 then
+        give 1
+    end if
+    give n times fact(n minus 1)
+end function
+
+say "10! is " plus fact(10)
+
+define fib with n:
+    if n is less than 2 then
+        give n
+    end if
+    give fib(n minus 1) plus fib(n minus 2)
+end function
+
+set row to []
+repeat with i from 0 to 10
+    push(row, fib(i))
+end repeat
+say "fibonacci: " plus join(row, ", ")
+
+# Functions that raise errors pair with attempt/recover.
+define divide with a and b:
+    if b is 0 then
+        raise "cannot divide by zero"
+    end if
+    give a divided by b
+end function
+
+attempt
+    say divide(10, 2)
+    say divide(1, 0)
+recover as err
+    say "recovered: " plus err
+end attempt

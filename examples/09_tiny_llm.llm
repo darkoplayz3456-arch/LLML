@@ -1,0 +1,27 @@
+# 09 — Train and use a tiny language model
+# model.tiny-lm learns word-pair statistics from a corpus and
+# generates text one word at a time. Fully deterministic.
+
+set corpus to [
+    "the model learns language from data",
+    "the model predicts the next word",
+    "language is data and the data is language",
+    "the next word depends on the model and the data"
+]
+
+set lm to model.create("wordy", {type: "tiny-lm"})
+model.train(lm, corpus)
+
+set info to model.info(lm)
+say "trained on " plus info.total_tokens plus " tokens"
+say "vocabulary size: " plus info.vocab_size
+say "training loss (cross-entropy): " plus round(info.loss, 3)
+
+say "prompt: the -> " plus model.generate(lm, "the", 8)
+say "prompt: language -> " plus model.generate(lm, "language", 8)
+say "prompt: data -> " plus model.generate(lm, "data", 8)
+
+# Save the trained model and bring it back later.
+model.save(lm, "/tmp/llml_wordy.json")
+set revived to model.load("/tmp/llml_wordy.json")
+say "revived model says: " plus model.generate(revived, "the", 5)

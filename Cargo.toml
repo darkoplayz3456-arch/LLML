@@ -1,0 +1,24 @@
+[package]
+name = "llml"
+version = "0.1.0"
+edition = "2021"
+authors = ["LLML Contributors"]
+description = "LLML — the LLM Language: a professional English-syntax programming language for AI & LLM work, written in Rust with zero dependencies"
+license = "MIT"
+repository = "https://github.com/darkoplayz3456-arch/LLML"
+readme = "README.md"
+keywords = ["language", "interpreter", "llm", "ai", "education"]
+categories = ["command-line-utilities"]
+
+[lib]
+name = "llml"
+path = "src/lib.rs"
+
+[[bin]]
+name = "llml"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

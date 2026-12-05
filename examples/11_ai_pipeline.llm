@@ -1,0 +1,65 @@
+# 11 — A complete mini AI pipeline in ~40 lines
+# Tokenize -> featurize -> train -> evaluate -> predict, all in LLML.
+
+use math, tokens, model, data
+
+# ---------- 1. the dataset ----------
+set reviews to [
+    "great movie loved it fun",
+    "wonderful story and great acting",
+    "fun and wonderful loved it",
+    "terrible movie boring and slow",
+    "boring terrible could not finish",
+    "slow boring and terrible"
+]
+set labels to [1, 1, 1, 0, 0, 0]   # 1 = positive, 0 = negative
+
+# ---------- 2. build the vocabulary (the tokenizer step) ----------
+set vocab to tokens.train_vocab(join(reviews, " "), 20)
+say "vocab: " plus vocab
+
+# ---------- 3. featurize: positive vs negative word balance ----------
+set positive to ["great", "loved", "fun", "wonderful"]
+set negative to ["terrible", "boring", "slow"]
+
+define sentiment_score with text:
+    set words to strings.words(text)
+    set pos to 0
+    set neg to 0
+    repeat with w in words
+        if w in positive then
+            increase pos by 1
+        end if
+        if w in negative then
+            increase neg by 1
+        end if
+    end repeat
+    give (pos minus neg) divided by len(words)
+end function
+
+set features to []
+repeat with r in reviews
+    push(features, round(sentiment_score(r), 3))
+end repeat
+say "sentiment features: " plus features
+
+# ---------- 4. fit a linear model on the features ----------
+set clf to model.create("sentiment", {type: "linear"})
+model.train(clf, {xs: features, ys: labels})
+say "r2 (fit quality): " plus round(model.info(clf).r2, 3)
+
+# ---------- 5. predict ----------
+set probes to ["great and fun", "boring and slow"]
+repeat with p in probes
+    set s to sentiment_score(p)
+    set y to round(model.predict(clf, s), 2)
+    if y is greater than 0.5 then
+        say p plus " -> positive (" plus y plus ")"
+    otherwise
+        say p plus " -> negative (" plus y plus ")"
+    end if
+end repeat
+
+# ---------- 6. report ----------
+set stats to data.summarize(labels)
+say "label balance: " plus stats.mean plus " (1.0 = all positive)"

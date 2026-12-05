@@ -1,0 +1,24 @@
+# 07 — JSON in, JSON out
+# Configs, API payloads and checkpoints are all JSON — LLML speaks it natively.
+
+set config to json.parse("{\"model\": \"tiny-lm\", \"epochs\": 3, \"shuffle\": true, \"labels\": [\"cat\", \"dog\"]}")
+
+say config.model plus " for " plus config.epochs plus " epochs"
+say "labels: " plus join(config.labels, " / ")
+
+# Build a payload and serialize it.
+set result to {}
+set result.model to config.model
+set result.accuracy to 0.973
+set result.confusion to {"cat": 48, "dog": 52}
+say json.stringify(result)
+say json.pretty(result)
+
+# Round-trip check: serialize then parse again.
+set again to json.parse(json.stringify(result))
+say "round-trip ok: " plus (again.accuracy is result.accuracy)
+
+# Persist to disk and read it back.
+json.save(result, "/tmp/llml_result.json")
+set loaded to json.load("/tmp/llml_result.json")
+say "loaded from disk: " plus loaded.model plus " at " plus loaded.accuracy

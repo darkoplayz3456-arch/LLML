@@ -1,0 +1,30 @@
+# 10 — Linear regression: the smallest useful ML model
+# model.linear fits y = slope * x + intercept by least squares.
+
+set m to model.create("house-prices", {type: "linear"})
+
+# square meters -> price in thousands of dollars
+set xs to [40, 55, 62, 75, 88, 102, 120]
+set ys to [120, 155, 172, 205, 244, 276, 330]
+
+model.train(m, {xs: xs, ys: ys})
+
+set info to model.info(m)
+say "fitted: price = " plus round(info.slope, 2) plus " * size + " plus round(info.intercept, 2)
+say "r2 (fit quality): " plus round(info.r2, 4)
+say "mean squared error: " plus round(info.mse, 3)
+
+say "a 95 m2 house costs about " plus round(model.predict(m, 95), 0) plus "k"
+set sizes to [50, 70, 100]
+set estimates to []
+repeat with s in sizes
+    push(estimates, round(model.predict(m, s), 0))
+end repeat
+say "prices for " plus sizes plus ": " plus estimates
+
+# Measure the loss the way a training loop would.
+say "training loss: " plus round(model.loss(m), 3)
+
+# Compare with the math module's statistics on the raw data.
+set stats to data.summarize(ys)
+say "mean price: " plus round(stats.mean, 1) plus "k, stdev: " plus round(stats.stdev, 1)
